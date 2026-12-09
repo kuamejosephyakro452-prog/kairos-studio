@@ -9,9 +9,9 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SITE_URL = (
-  process.env.VITE_SITE_URL || 'https://kuamejosephyakro452-prog.github.io/kairos-studio'
+  process.env.VITE_SITE_URL || 'https://monportfolio.website'
 ).replace(/\/+$/, '');
-const BASE_PATH = (process.env.VITE_BASE_PATH || '/kairos-studio/').replace(/\/+$/, '') + '/';
+const BASE_PATH = (process.env.VITE_BASE_PATH || '/').replace(/\/+$/, '') + '/';
 
 // Lecture directe du catalogue statique officiel dans src/content/projects.ts
 async function getPublishedProjectsMeta() {

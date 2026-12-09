@@ -14,7 +14,7 @@ interface SeoHeadProps {
 }
 
 const SITE_URL = (
-  import.meta.env.VITE_SITE_URL || 'https://kuamejosephyakro452-prog.github.io/kairos-studio'
+  import.meta.env.VITE_SITE_URL || 'https://monportfolio.website'
 ).replace(/\/+$/, '');
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
