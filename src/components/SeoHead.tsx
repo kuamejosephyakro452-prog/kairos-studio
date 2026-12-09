@@ -14,7 +14,7 @@ interface SeoHeadProps {
 }
 
 const SITE_URL = (
-  import.meta.env.VITE_SITE_URL || 'https://monportfolio.website'
+  import.meta.env.VITE_SITE_URL || 'https://monportfolio.space'
 ).replace(/\/+$/, '');
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {

@@ -9,7 +9,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SITE_URL = (
-  process.env.VITE_SITE_URL || 'https://monportfolio.website'
+  process.env.VITE_SITE_URL || 'https://monportfolio.space'
 ).replace(/\/+$/, '');
 const BASE_PATH = (process.env.VITE_BASE_PATH || '/').replace(/\/+$/, '') + '/';
 

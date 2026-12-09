@@ -33,7 +33,7 @@ jobs:
       - name: Build & Prerender static pages
         env:
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/' }}
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://monportfolio.website' }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://monportfolio.space' }}
         run: npm run build
 
       - name: Verify static build integrity
