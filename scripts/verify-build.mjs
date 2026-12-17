@@ -47,8 +47,7 @@ async function main() {
     'en/legal-notice/index.html',
     'fr/confidentialite/index.html',
     'en/privacy/index.html',
-    'media/images/affiche-apercu-fr-v1.jpg',
-    'media/images/affiche-apercu-en-v1.jpg',
+    'media/images/og-on-reste-creatif-v2.jpg',
   ];
 
   for (const proj of projects) {
@@ -87,8 +86,8 @@ async function main() {
 
   // Vérifier SEO, hreflang, JSON-LD et Open Graph FR/EN
   const ogChecks = [
-    ['fr/index.html', 'affiche-apercu-fr-v1.jpg'],
-    ['en/index.html', 'affiche-apercu-en-v1.jpg'],
+    ['fr/index.html', 'og-on-reste-creatif-v2.jpg'],
+    ['en/index.html', 'og-on-reste-creatif-v2.jpg'],
   ];
   for (const [rel, ogFile] of ogChecks) {
     const content = await fs.readFile(path.join(DIST, rel), 'utf8');

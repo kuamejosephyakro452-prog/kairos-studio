@@ -52,12 +52,12 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   noindex = false,
   jsonLd,
 }) => {
-  const defaultOgImage = `${SITE_URL}/media/images/${locale === 'en' ? 'affiche-apercu-en-v1.jpg' : 'affiche-apercu-fr-v1.jpg'}`;
+  const defaultOgImage = `${SITE_URL}/media/images/og-on-reste-creatif-v2.jpg`;
   const resolvedOgImage = ogImage || defaultOgImage;
   const resolvedOgAlt =
     locale === 'en'
-      ? 'KAIROS STUDIO — Turning Ideas Into Experiences. Creative & digital studio: Graphic Design, Audiovisual Production, Digital Communication, Digital Solutions / ICT, Web Creation.'
-      : 'KAIROS STUDIO — Turning Ideas Into Experiences. Studio créatif et numérique : Design graphique, Production audiovisuelle, Communication digitale, Solutions numériques / TIC, Création de sites web.';
+      ? 'KAIROS STUDIO — Stay Creative. Graphic Design, Visual Identity, Logos, Flyers, Social Media & Audiovisual Production.'
+      : 'KAIROS STUDIO — On Reste Créatif. Identité visuelle, conception de logo, affiches & flyers publicitaires, design réseaux sociaux et production audiovisuelle.';
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -86,8 +86,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     upsertMeta('property', 'og:image:secure_url', resolvedOgImage);
     if (!ogImage) {
       upsertMeta('property', 'og:image:type', 'image/jpeg');
-      upsertMeta('property', 'og:image:width', '1200');
-      upsertMeta('property', 'og:image:height', '630');
+      upsertMeta('property', 'og:image:width', '960');
+      upsertMeta('property', 'og:image:height', '1212');
     }
     upsertMeta('property', 'og:image:alt', resolvedOgAlt);
     upsertMeta('property', 'og:locale', locale === 'fr' ? 'fr_FR' : 'en_US');

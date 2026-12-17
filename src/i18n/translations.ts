@@ -255,7 +255,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'Création de chartes graphiques, logotypes, packagings et affiches haute définition pensés pour installer une présence visuelle immédiatement mémorable.',
           deliverables: ['Identité & logotype', 'Affiches print & digitales', 'Manuels de marque', 'Photomontage HD'],
-          previewAssetId: 'col26-moisson',
+          previewAssetId: 'new26-on-reste-creatif',
           ambientColor: '#FF5A3C',
         },
         {
@@ -609,7 +609,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'Brand guidelines, logotypes, packaging direction, and high-resolution event posters engineered to establish instant visual authority.',
           deliverables: ['Visual identity & logos', 'Print & digital posters', 'Brand manuals', 'High-res compositing'],
-          previewAssetId: 'col26-moisson',
+          previewAssetId: 'new26-on-reste-creatif',
           ambientColor: '#FF5A3C',
         },
         {

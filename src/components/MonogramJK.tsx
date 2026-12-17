@@ -1,4 +1,5 @@
 import React from 'react';
+import { ResponsivePicture } from './ResponsivePicture';
 
 interface MonogramJKProps {
   className?: string;
@@ -11,71 +12,37 @@ export const MonogramJK: React.FC<MonogramJKProps> = ({
   className = '',
   size = 44,
   showFrame = true,
-  label = 'JK — Joseph Kouamé, KAIROS STUDIO',
+  label = 'Joseph Kouamé — KAIROS STUDIO',
 }) => {
-  const gradId = React.useId();
+  const radius = Math.max(8, Math.round(size * 0.22));
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 80 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      role="img"
-      aria-label={label}
+    <span
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${className}`}
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        borderRadius: `${radius}px`,
+        padding: showFrame ? '1.5px' : '0px',
+        background: showFrame
+          ? 'linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 55%, var(--accent-3) 100%)'
+          : 'transparent',
+      }}
     >
-      <defs>
-        <linearGradient id={gradId} x1="6" y1="6" x2="74" y2="74" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" style={{ stopColor: 'var(--accent-1)' }} />
-          <stop offset="55%" style={{ stopColor: 'var(--accent-2)' }} />
-          <stop offset="100%" style={{ stopColor: 'var(--accent-3)' }} />
-        </linearGradient>
-      </defs>
-
-      {showFrame && (
-        <rect
-          x="4"
-          y="4"
-          width="72"
-          height="72"
-          rx="16"
-          stroke={`url(#${gradId})`}
-          strokeWidth="1.5"
-          strokeOpacity="0.8"
+      <span
+        className="block h-full w-full overflow-hidden bg-white"
+        style={{ borderRadius: `${Math.max(6, radius - 1.5)}px` }}
+      >
+        <ResponsivePicture
+          assetId="founder-joseph-portrait"
+          fallbackUrl="media/images/founder-joseph-portrait-320w.webp"
+          alt={label}
+          priority
+          sizes={`${Math.max(64, size * 2)}px`}
+          className="h-full w-full"
+          imgClassName="h-full w-full object-cover object-top"
         />
-      )}
-
-      {/* Lettre J géométrique sculptée */}
-      <path
-        d="M31 19V47.5C31 54.6 26.4 59 20.2 59C17.2 59 14.8 58 13.2 56.5"
-        stroke={`url(#${gradId})`}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M25 19H37"
-        stroke={`url(#${gradId})`}
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-
-      {/* Lettre K dynamique */}
-      <path
-        d="M44.5 19V59"
-        stroke={`url(#${gradId})`}
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M64 19L45 40.2L65 59"
-        stroke={`url(#${gradId})`}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      </span>
+    </span>
   );
 };
