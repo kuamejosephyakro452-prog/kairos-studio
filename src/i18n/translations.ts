@@ -213,7 +213,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       ctaSecondary: 'Voir les réalisations',
       scrollHint: 'Défiler pour explorer',
       showreelLabel: 'Aperçu studio',
-      monogramCaption: 'Déplacez le curseur · Emblème JK',
+      monogramCaption: 'Déplacez le curseur · Joseph Kouamé',
     },
     manifesto: {
       label: '01 · Du signal brut à l’expérience',
@@ -277,7 +277,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'Déclinaisons sociales haute conversion (formats 9:16 Statut WhatsApp, carrés 1:1, visuels produits) respectant strictement les marges mobiles et la lisibilité instantanée.',
           deliverables: ['Campagnes produits', 'Statuts WhatsApp 9:16', 'Visuels Feed 1:1 & 4:5', 'Direction créative sociale'],
-          previewAssetId: 'louange-carre',
+          previewAssetId: 'new26-business-visuels',
           ambientColor: '#E6007E',
         },
         {
@@ -288,7 +288,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'Mise en place d’outils numériques sur mesure, automatisation de processus créatifs ou métiers, intégrations cloud et conseil TIC pour accélérer vos opérations.',
           deliverables: ['Automatisation de flux', 'Intégrations cloud & bases', 'Outils internes', 'Conseil numérique'],
-          previewAssetId: 'tpl-solution-global',
+          previewAssetId: 'new26-offres-exclusives',
           ambientColor: '#00A884',
         },
         {
@@ -299,7 +299,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'Conception UI/UX et développement front-end de sites web modernes, animés, rapides sur mobile, optimisés pour le référencement naturel et simples à administrer.',
           deliverables: ['Sites vitrines sur mesure', 'Expériences animées', 'SEO technique & vitesse', 'Administration privée'],
-          previewAssetId: 'tpl-ecommerce-session',
+          previewAssetId: 'new26-on-reste-creatif',
           ambientColor: '#FF6B00',
         },
       ],
@@ -567,7 +567,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       ctaSecondary: 'Explore works',
       scrollHint: 'Scroll to explore',
       showreelLabel: 'Studio reel',
-      monogramCaption: 'Move cursor · JK Emblem',
+      monogramCaption: 'Move cursor · Joseph Kouamé',
     },
     manifesto: {
       label: '01 · From Raw Signal to Living Experience',
@@ -631,7 +631,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'High-impact social assets tailored for 9:16 mobile status, 1:1 product campaigns, and multi-platform launches honoring interface safe zones.',
           deliverables: ['Product campaigns', '9:16 WhatsApp Status', '1:1 & 4:5 Feed kits', 'Social art direction'],
-          previewAssetId: 'louange-carre',
+          previewAssetId: 'new26-business-visuels',
           ambientColor: '#E6007E',
         },
         {
@@ -642,7 +642,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'Custom digital utilities, creative and operational workflow automation, cloud integrations, and practical ICT advisory to modernize teams.',
           deliverables: ['Workflow automation', 'Cloud & DB integration', 'Custom tooling', 'ICT advisory'],
-          previewAssetId: 'tpl-solution-global',
+          previewAssetId: 'new26-offres-exclusives',
           ambientColor: '#00A884',
         },
         {
@@ -653,7 +653,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           description:
             'Bespoke UI/UX design and front-end engineering for expressive, mobile-first websites combining fluid motion, technical SEO, and private administration.',
           deliverables: ['Bespoke showcase sites', 'Fluid web animation', 'Technical SEO & speed', 'Private admin CMS'],
-          previewAssetId: 'tpl-ecommerce-session',
+          previewAssetId: 'new26-on-reste-creatif',
           ambientColor: '#FF6B00',
         },
       ],

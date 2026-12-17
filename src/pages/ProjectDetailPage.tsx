@@ -90,10 +90,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ locale }) 
 
       <main id="main-content" className="bg-[var(--bg-primary)] text-[var(--text-primary)]">
         {/* En-tête cinématographique plein format */}
-        <section className="relative overflow-hidden pt-28 pb-12 sm:pt-36 sm:pb-16">
+        <section className="relative overflow-hidden pt-24 pb-6 sm:pt-36 sm:pb-14">
           <div className="bg-mesh-ambient pointer-events-none absolute inset-0 opacity-70" />
 
-          <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
             <div className="flex flex-wrap items-center justify-between gap-4">
               {(() => {
                 const hasSavedReturn = Boolean(peekWorksReturnState());
@@ -114,12 +114,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ locale }) 
               </span>
             </div>
 
-            <h1 className="font-display mt-8 max-w-5xl break-words text-[clamp(2.3rem,6.5vw,5.8rem)] font-bold leading-[0.95] tracking-[-0.03em]">
+            <h1 className="font-display mt-5 max-w-5xl break-words text-[clamp(1.85rem,6vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.03em] sm:mt-8">
               {title}
             </h1>
 
             {subtitle && (
-              <p className="font-serif-accent mt-4 max-w-3xl text-xl italic text-[var(--accent-text)] sm:text-2xl">
+              <p className="font-serif-accent mt-3 max-w-3xl text-lg italic text-[var(--accent-text)] sm:mt-4 sm:text-2xl">
                 {subtitle}
               </p>
             )}
@@ -132,16 +132,24 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ locale }) 
           </div>
         </section>
 
-        {/* Média principal plein écran */}
-        <section className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12">
+        {/* Média principal plein écran — cadrage intégral sans rognage sur mobile & desktop */}
+        <section className="mx-auto max-w-[1440px] px-3 pb-12 sm:px-8 sm:pb-16 lg:px-12">
           {project.video_url ? (
-            <div className="overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-black shadow-[var(--shadow-elevated)]">
+            <div
+              className={`mx-auto overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-black shadow-[var(--shadow-elevated)] sm:rounded-3xl ${
+                project.cover_aspect === '9/16' ? 'max-w-[430px]' : 'w-full'
+              }`}
+            >
               <video
                 controls
                 playsInline
                 preload="metadata"
                 poster={resolveAssetUrl(project.video_poster_url || project.cover_image_url)}
-                className="aspect-video w-full bg-black object-contain"
+                className={
+                  project.cover_aspect === '9/16'
+                    ? 'aspect-[9/16] max-h-[82svh] w-full bg-black object-contain'
+                    : 'aspect-video w-full bg-black object-contain'
+                }
               >
                 {project.video_webm_url && (
                   <source src={resolveAssetUrl(project.video_webm_url)} type="video/webm" />
@@ -150,16 +158,28 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ locale }) 
               </video>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[#07070B] shadow-[var(--shadow-elevated)]">
+            <button
+              type="button"
+              onClick={() => imageGallery.length > 0 && setLightboxIdx(0)}
+              data-cursor="ZOOM"
+              aria-label={`${t.projectDetail.fullscreenHint}: ${coverAlt}`}
+              className="group relative mx-auto flex w-full max-w-4xl cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0A0A0F] p-2 shadow-[var(--shadow-elevated)] sm:rounded-3xl sm:p-4"
+            >
               <ResponsivePicture
                 assetId={project.cover_asset_id}
                 fallbackUrl={project.cover_image_url}
                 alt={coverAlt}
                 priority
-                sizes="(max-width: 1024px) 95vw, 1340px"
-                imgClassName="mx-auto max-h-[82vh] w-full object-contain"
+                sizes="(max-width: 1024px) 96vw, 960px"
+                className="flex w-full items-center justify-center"
+                imgClassName="h-auto max-h-[78svh] w-auto max-w-full rounded-xl object-contain sm:max-h-[84vh]"
               />
-            </div>
+              {imageGallery.length > 0 && (
+                <span className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md transition-transform group-hover:scale-105 sm:right-5 sm:bottom-5 sm:h-10 sm:w-10">
+                  <Maximize2 className="h-4 w-4" />
+                </span>
+              )}
+            </button>
           )}
         </section>
 
@@ -272,18 +292,19 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ locale }) 
                             onClick={() => setLightboxIdx(idx)}
                             data-cursor="ZOOM"
                             aria-label={`${t.projectDetail.fullscreenHint}: ${alt}`}
-                            className="relative block w-full cursor-pointer overflow-hidden bg-[#07070B]"
+                            className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#0A0A0F] p-2 sm:p-4"
                           >
                             <ResponsivePicture
                               assetId={item.assetId}
                               fallbackUrl={item.url}
                               alt={alt}
-                              sizes="(max-width: 1024px) 94vw, 62vw"
-                              imgClassName={`w-full transition-transform duration-700 ease-out group-hover:scale-[1.02] ${
-                                isTall ? 'max-h-[760px] object-contain p-4' : 'w-full object-cover'
+                              sizes="(max-width: 1024px) 96vw, 62vw"
+                              className="flex w-full items-center justify-center"
+                              imgClassName={`h-auto w-auto max-w-full rounded-xl object-contain transition-transform duration-700 ease-out group-hover:scale-[1.015] ${
+                                isTall ? 'max-h-[78svh] sm:max-h-[760px]' : 'max-h-[78svh] sm:max-h-[760px]'
                               }`}
                             />
-                            <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white">
+                            <span className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:h-10 sm:w-10">
                               <Maximize2 className="h-4 w-4" />
                             </span>
                           </button>
@@ -338,26 +359,26 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ locale }) 
         )}
       </main>
 
-      {/* Lightbox plein écran */}
+      {/* Lightbox plein écran — optimisée mobile sans débordement */}
       {lightboxIdx !== null && imageGallery[lightboxIdx] && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={t.projectDetail.galleryHeading}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-4 backdrop-blur-xl sm:p-8"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-3 backdrop-blur-xl sm:p-8"
           onClick={() => setLightboxIdx(null)}
         >
           <button
             type="button"
             onClick={() => setLightboxIdx(null)}
             aria-label={t.projectDetail.closeLightbox}
-            className="absolute top-5 right-5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black text-white hover:border-[var(--accent-1)]"
+            className="absolute top-3 right-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/85 text-white hover:border-[var(--accent-1)] sm:top-5 sm:right-5"
           >
             <X className="h-5 w-5" />
           </button>
 
           <div
-            className="relative flex max-h-[86vh] max-w-6xl flex-col items-center"
+            className="relative flex max-h-[90dvh] w-full max-w-[96vw] flex-col items-center justify-center sm:max-w-6xl"
             onClick={(e) => e.stopPropagation()}
           >
             <ResponsivePicture
@@ -370,7 +391,8 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ locale }) 
               }
               priority
               sizes="96vw"
-              imgClassName="max-h-[78vh] w-auto rounded-xl object-contain"
+              className="flex items-center justify-center"
+              imgClassName="h-auto max-h-[80dvh] w-auto max-w-[94vw] rounded-lg object-contain sm:rounded-xl"
             />
 
             {imageGallery.length > 1 && (

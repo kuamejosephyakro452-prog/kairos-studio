@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { MonogramJK } from './MonogramJK';
+import { ResponsivePicture } from './ResponsivePicture';
 
 interface InteractiveMonogramJKProps {
   caption?: string;
@@ -167,27 +167,26 @@ export const InteractiveMonogramJK: React.FC<InteractiveMonogramJKProps> = ({
             />
           </div>
 
-          {/* Monolithe central avec monogramme JK */}
+          {/* Monolithe central avec photo du fondateur */}
           <div
-            className="glass-panel relative flex h-[62%] w-[62%] flex-col items-center justify-center rounded-3xl shadow-[var(--shadow-elevated)]"
+            className="glass-panel relative flex h-[66%] w-[66%] flex-col items-center justify-center overflow-hidden rounded-3xl p-1.5 shadow-[var(--shadow-elevated)]"
             style={{ transform: 'translateZ(42px)' }}
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-3xl opacity-35"
-              style={{
-                background:
-                  'radial-gradient(circle at 35% 30%, var(--accent-1), transparent 65%)',
-              }}
-            />
-            <MonogramJK
-              size={size === 'hero' ? 116 : 124}
-              showFrame={false}
-              className="relative z-10"
-            />
-            <span className="font-mono-tech relative z-10 mt-2 text-[9px] tracking-[0.34em] uppercase text-[var(--text-muted)]">
-              JK // STUDIO
-            </span>
+            <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-white">
+              <ResponsivePicture
+                assetId="founder-joseph-portrait"
+                fallbackUrl="media/images/founder-joseph-portrait-464w.webp"
+                alt="Joseph Kouamé — Fondateur de KAIROS STUDIO"
+                priority
+                sizes="(max-width: 640px) 220px, 280px"
+                className="h-full w-full"
+                imgClassName="h-full w-full object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[20px] ring-1 ring-inset ring-black/10"
+              />
+            </div>
           </div>
 
           {/* Étiquettes techniques flottantes */}
